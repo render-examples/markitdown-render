@@ -104,7 +104,9 @@ async def convert(request: Request):
             upload = form.get("file")
             if upload is None or isinstance(upload, str):
                 return JSONResponse({"error": "Send the file in a form field named `file`."}, status_code=400)
-            with tempfile.SpooledTemporaryFile(max_size=8 * 1024 * 1024) as buffer:
+            # A real file, because MarkItDown's type detection rejects
+            # SpooledTemporaryFile.
+            with tempfile.TemporaryFile() as buffer:
                 size = 0
                 while chunk := await upload.read(1024 * 1024):
                     size += len(chunk)
