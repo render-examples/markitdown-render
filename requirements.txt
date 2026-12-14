@@ -1,0 +1,7 @@
+# Direct dependencies, pinned. markitdown extras: Office, PDF, Outlook, YouTube.
+# Audio transcription is left out because it sends audio to Google's web
+# speech API; the Azure extras are left out because they need credentials.
+markitdown[pptx,docx,xlsx,xls,pdf,outlook,youtube-transcription]==0.1.10
+mcp==2.3.0
+uvicorn==0.56.0
+python-multipart==0.0.34

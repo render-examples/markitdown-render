@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+#
+# MarkItDown on Render: https://github.com/microsoft/markitdown
+services:
+  # Converts PDFs, Office files, HTML, and more to Markdown, over a REST
+  # endpoint (/convert) and a remote MCP endpoint (/mcp).
+  - type: web
+    name: markitdown
+    runtime: docker
+    plan: standard
+    region: virginia
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      # Send as `Authorization: Bearer <API_KEY>` on every request.
+      - key: API_KEY
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "50"
+      - key: FETCH_TIMEOUT_SECONDS
+        value: "30"
